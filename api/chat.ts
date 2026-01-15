@@ -1,5 +1,5 @@
 import { openai } from '@ai-sdk/openai';
-import { streamText, convertToCoreMessages } from 'ai';
+import { streamText } from 'ai';
 
 export const runtime = 'edge';
 
@@ -38,13 +38,17 @@ export async function POST(req: Request) {
   - CRITICAL: If you mention a specific code file (e.g., 'procurement_agent.py', 'forecast_agent.py'), format it as: \`[filename](code:filename)\`.
   - Do not output the command if you are just mentioning it in passing, only if you want to SHOW it.`;
 
+    /* 
+   Using manual message mapping to avoid 'convertToCoreMessages' dependency issues.
+   Using 'toTextStreamResponse' to return raw text stream as expected by Pilot.tsx (prod mode).
+*/
     const result = await streamText({
         model: openai('gpt-4o'),
         messages: [
             { role: 'system', content: systemPrompt },
-            ...convertToCoreMessages(messages),
+            ...messages.map((m: any) => ({ role: m.role as 'user' | 'assistant', content: m.content })),
         ],
     });
 
-    return result.toDataStreamResponse();
+    return result.toTextStreamResponse();
 }
