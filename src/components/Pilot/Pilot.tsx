@@ -436,13 +436,17 @@ export const Pilot = ({ onSelectProject, currentContext, activeProject, profile,
                     body: JSON.stringify({
                         model: 'gpt-4o',
                         messages: [
-                            { role: 'system', content: systemPrompt },
                             ...messages.map(m => ({ role: m.role, content: m.content })),
                             { role: 'user', content: userMessage }
                         ],
                         stream: true
                     })
                 });
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`OpenAI API Error: ${response.status} ${response.statusText} - ${errText}`);
+                }
 
                 if (!response.body) throw new Error('No response body');
                 const reader = response.body.getReader();
@@ -485,7 +489,11 @@ export const Pilot = ({ onSelectProject, currentContext, activeProject, profile,
                     })
                 });
 
-                if (!response.ok) throw new Error(response.statusText);
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`API Endpoint Error: ${response.status} ${response.statusText} - ${errText}`);
+                }
+
                 if (!response.body) throw new Error('No response body');
 
                 const reader = response.body.getReader();
@@ -510,8 +518,8 @@ export const Pilot = ({ onSelectProject, currentContext, activeProject, profile,
 
         } catch (error: any) {
             console.error('Error sending message:', error);
-            const errorMessage = error.message || "Unknown error";
-            setMessages(prev => [...prev, { role: 'assistant', content: `Connection Error: ${errorMessage}. Please check your connection.` }]);
+            const errorMessage = error.message || JSON.stringify(error) || "Unknown error";
+            setMessages(prev => [...prev, { role: 'assistant', content: `DEBUG ERROR: ${errorMessage}` }]);
         } finally {
             setIsLoading(false);
         }
