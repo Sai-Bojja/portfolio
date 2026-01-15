@@ -553,6 +553,49 @@
 }
 
 @media (max-width: 768px) {
+    .container {
+        padding: 1rem !important;
+        /* Mobile padding override */
+    }
+
+    .gallery h1,
+    .gallery h2 {
+        font-size: 1.8rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .grid {
+        grid-template-columns: 1fr !important;
+        /* Linearize Bento Grid */
+        gap: 1.5rem !important;
+    }
+
+    .card {
+        min-height: 250px !important;
+    }
+
+    /* Adjust featured card specific padding for mobile if needed */
+    .contentWrapper {
+        padding-right: 0 !important;
+    }
+
+    .badge {
+        position: relative !important;
+        top: 0 !important;
+        right: 0 !important;
+        margin-bottom: 1rem;
+        display: inline-flex;
+    }
+
+    .homeNav {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .heroTitle {
+        font-size: 3rem !important;
+    }
+
     .circuitGrid {
         grid-template-columns: 1fr;
     }
