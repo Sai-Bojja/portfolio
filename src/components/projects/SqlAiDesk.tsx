@@ -6,7 +6,7 @@ interface ProjectProps {
     videoUrl?: string;
 }
 
-export const SqlAiDesk = ({ showDetails }: ProjectProps) => {
+export const SqlAiDesk = ({ showDetails, videoUrl }: ProjectProps) => {
     return (
         <div className={styles.container}>
             <header className={styles.header}>
@@ -17,7 +17,7 @@ export const SqlAiDesk = ({ showDetails }: ProjectProps) => {
                         controls
                         muted
                         width="100%"
-                        src="/demo_videos/SQL AI DEMO .mp4"
+                        src={videoUrl ?? "/demo_videos/SQL AI DEMO .mp4"}
                         style={{ display: 'block' }}
                     />
                 </div>

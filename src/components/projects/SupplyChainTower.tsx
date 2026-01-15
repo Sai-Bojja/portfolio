@@ -22,7 +22,7 @@ interface ProjectProps {
     videoUrl?: string;
 }
 
-export const SupplyChainTower = ({ showDetails }: ProjectProps) => {
+export const SupplyChainTower = ({ showDetails, videoUrl }: ProjectProps) => {
     const [highlightAgent, setHighlightAgent] = useState<string | null>(null);
     const [logs, setLogs] = useState<string[]>([]);
     const [showOverlay, setShowOverlay] = useState(false);
@@ -65,9 +65,10 @@ export const SupplyChainTower = ({ showDetails }: ProjectProps) => {
                         controls
                         muted
                         width="100%"
-                        src="/demo_videos/Agentic Supply chain control tower .mp4"
+                        src={videoUrl ?? "/demo_videos/Agentic Supply chain control tower .mp4"}
                         style={{ display: 'block' }}
                     />
+                    {!videoUrl && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)' }}>Video Loading...</div>}
 
                     {/* Only show Overlay in Technical Mode */}
                     {showDetails && showOverlay && (

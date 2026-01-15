@@ -1,7 +1,7 @@
 {
     "id": "sql-ui",
     "name": "SQL AI Desk",
-    "videoUrl": "/demo_videos/SQL AI DEMO .mp4",
+    "videoUrl": "https://res.cloudinary.com/dhoqszxja/video/upload/f_auto,q_auto/v1768514337/SQL_AI_DEMO_ltqtnx.mp4",
     "description": "Natural Language to SQL interface for non-technical users to query complex databases. Reduced support tickets by 20%.",
     "techStack": [
         "React",

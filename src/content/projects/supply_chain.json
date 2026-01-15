@@ -1,7 +1,7 @@
 {
     "id": "supply-chain",
     "name": "Supply Chain Control Tower",
-    "videoUrl": "/demo_videos/Agentic Supply chain control tower .mp4",
+    "videoUrl": "https://res.cloudinary.com/dhoqszxja/video/upload/f_auto,q_auto/v1768514861/Supply-chain_system_ibwgsd.mp4",
     "description": "Autonomous Multi-Agent System triggering the 'Detect-Investigate-Resolve' loop for inventory. Reduced manual intervention by 40%.",
     "techStack": [
         "Python",

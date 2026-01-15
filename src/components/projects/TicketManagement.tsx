@@ -8,7 +8,7 @@ interface ProjectProps {
     videoUrl?: string;
 }
 
-export const TicketManagement = ({ showDetails }: ProjectProps) => {
+export const TicketManagement = ({ showDetails, videoUrl }: ProjectProps) => {
     const [activeTickets, setActiveTickets] = useState([
         { id: 101, issue: "VPN Access Failure", status: "resolving" },
         { id: 102, issue: "License Expiry Warning", status: "queue" },
@@ -34,7 +34,7 @@ export const TicketManagement = ({ showDetails }: ProjectProps) => {
                         controls
                         muted
                         width="100%"
-                        src="/demo_videos/URACKIT demo .mp4"
+                        src={videoUrl ?? "/demo_videos/URACKIT demo .mp4"}
                         style={{ display: 'block' }}
                     />
                 </div>

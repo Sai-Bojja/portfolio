@@ -1,7 +1,7 @@
 {
     "id": "data-clean",
     "name": "Data Cleaning Agent",
-    "videoUrl": "/demo_videos/Data Cleaning Agent .mp4",
+    "videoUrl": "https://res.cloudinary.com/dhoqszxja/video/upload/f_auto,q_auto/v1768514327/Data_Cleaning_Agent_vowczw.mp4",
     "description": "Automated data sanitation and preparation pipeline. Leveraging experience in anomaly detection and data quality improvement.",
     "techStack": [
         "Python",
