@@ -436,6 +436,7 @@ export const Pilot = ({ onSelectProject, currentContext, activeProject, profile,
                     body: JSON.stringify({
                         model: 'gpt-4o',
                         messages: [
+                            { role: 'system', content: systemPrompt },
                             ...messages.map(m => ({ role: m.role, content: m.content })),
                             { role: 'user', content: userMessage }
                         ],
