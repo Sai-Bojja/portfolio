@@ -1,5 +1,6 @@
 {
     "id": "ticket-mgmt",
+    "order": 1,
     "name": "IT Ticket Agent",
     "videoUrl": "https://res.cloudinary.com/dhoqszxja/video/upload/f_auto,q_auto/v1768515097/IT_MGMT_x5zvpd.mp4",
     "description": "Automated IT ticket resolution using AI Chat and terminal agent. Auto-resolves common requests without human input.",

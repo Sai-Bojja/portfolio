@@ -1,5 +1,6 @@
 {
     "id": "sql-ui",
+    "order": 4,
     "name": "SQL AI Desk",
     "videoUrl": "",
     "description": "Natural Language to SQL interface for non-technical users to query complex databases. (Company Internal - No Demo Available)",

@@ -7,6 +7,7 @@ export interface ProjectData {
     videoUrl: string;
     description: string;
     techStack: string[];
+    order?: number;
     codeSnippet?: string;
 }
 
@@ -47,7 +48,7 @@ export const loadProjects = (): ProjectData[] => {
     return Object.values(modules).map((mod: any) => {
         // Ensure default export or the object itself is returned
         return mod.default || mod;
-    });
+    }).sort((a: any, b: any) => (a.order || 99) - (b.order || 99));
 };
 
 export const loadProfile = (): ProfileData => {

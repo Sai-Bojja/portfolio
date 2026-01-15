@@ -1,5 +1,6 @@
 {
     "id": "supply-chain",
+    "order": 2,
     "name": "Supply Chain Control Tower",
     "videoUrl": "https://res.cloudinary.com/dhoqszxja/video/upload/f_auto,q_auto/v1768514861/Supply-chain_system_ibwgsd.mp4",
     "description": "Autonomous Multi-Agent System triggering the 'Detect-Investigate-Resolve' loop for inventory. Reduced manual intervention by 40%.",
