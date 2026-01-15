@@ -1,0 +1,97 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    width: 100%;
+    max-width: 600px;
+}
+
+.header {
+    text-align: center;
+}
+
+.header h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.header p {
+    color: var(--text-secondary);
+}
+
+.chartContainer {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-end;
+    height: 320px;
+    width: 100%;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+.yAxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 200px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding-bottom: 24px;
+    /* Align with bottom axis */
+}
+
+.chartArea {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    flex: 1;
+    height: 100%;
+}
+
+.barGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 80px;
+}
+
+.bar {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.barVal {
+    position: absolute;
+    top: -30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.barLabel {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.conclusion {
+    text-align: center;
+    background: rgba(59, 130, 246, 0.1);
+    padding: var(--spacing-lg);
+    border-radius: 12px;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.conclusion h2 {
+    color: var(--primary-blue);
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-xs);
+}

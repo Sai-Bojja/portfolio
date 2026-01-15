@@ -1,0 +1,13 @@
+{
+    "id": "supply-chain",
+    "name": "Supply Chain Control Tower",
+    "videoUrl": "/demo_videos/Agentic Supply chain control tower .mp4",
+    "description": "Autonomous Multi-Agent System triggering the 'Detect-Investigate-Resolve' loop for inventory. Reduced manual intervention by 40%.",
+    "techStack": [
+        "Python",
+        "OpenAI",
+        "Streamlit",
+        "LangChain"
+    ],
+    "codeSnippet": "class ProcurementAgent(BaseAgent):\n    def calculate_reorder_point(self, sku_data):\n        # Seasonal adjustment factor\n        seasonality = self.detect_seasonality(sku_data['history'])\n        safety_stock = self.optimize_safety_stock(sku_data['variance'])\n        return (sku_data['avg_daily_demand'] * sku_data['lead_time']) + safety_stock * seasonality"
+}

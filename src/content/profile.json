@@ -1,0 +1,99 @@
+{
+    "profile": {
+        "role": "Data Analytics Professional | AI Engineer",
+        "specialization": "Multi-Agent Systems & Supply Chain Analytics",
+        "description": "AI Engineer specializing in Multi-Agent Systems and intelligent automation. Bridging the gap between complex data science and operational excellence through next-generation AI solutions.",
+        "contact": {
+            "location": "Jersey City, NJ",
+            "phone": "551-247-4097",
+            "email": "bojjasaiabhilash@gmail.com",
+            "linkedin": "https://www.linkedin.com/in/saiabhilash22",
+            "github": "https://github.com/Sai-Bojja"
+        },
+        "objective": "Data analytics professional with experience serving as a data liaison between Sales, Data Science, Product, and Operations teams. Strong background in data validation, discrepancy analysis, SQL-based investigation, and stakeholder-facing communication. Proven ability to triage data issues, explain complex data nuances to non-technical audiences, and improve trust in both public and proprietary datasets."
+    },
+    "skills": {
+        "The_Brain": [
+            "LangChain",
+            "OpenAI API",
+            "Vector DBs",
+            "Multi-Agent Systems"
+        ],
+        "The_Engine": [
+            "Python",
+            "SQL",
+            "FastAPI",
+            "React",
+            "Streamlit",
+            "GIT",
+            "Docker"
+        ],
+        "The_Pipeline": [
+            "Pandas",
+            "PySpark",
+            "BigQuery",
+            "Data Quality",
+            "ETL",
+            "Airflow"
+        ],
+        "The_Enterprise": [
+            "Oracle EBS",
+            "GCP",
+            "Jira",
+            "Tableau",
+            "Power BI"
+        ]
+    },
+    "experience": [
+        {
+            "company": "C&S Wholesale Grocers",
+            "role": "Data Analyst (AI Solutions)",
+            "duration": "03/2024 – Present",
+            "location": "New Hampshire, United States",
+            "highlights": [
+                "Sole developer of internal Multi-Agent Systems. Built the **SQL AI Desk** (NLP-to-SQL) and **Supply Chain Control Tower**, reducing manual data queries by 20%. Deployed voice agents for inventory orchestration.",
+                "Developed AI/ML-enhanced forecasting models (anomaly detection) using Python to improve demand planning accuracy across 20+ customer portfolios.",
+                "Integrated centralized data ecosystems across Oracle EBS, BigQuery, and RELEX.",
+                "Built executive KPI dashboards in Tableau and OBIEE for Integrated Business Planning (IBP).",
+                "Automated quantity adjustment and booking workflows, reducing manual intervention by 40% and saving team hours."
+            ]
+        },
+        {
+            "company": "Cognizant Technology Solutions",
+            "role": "Data Analyst",
+            "duration": "08/2021 - 07/2022",
+            "location": "Hyderabad, Telangana, India",
+            "highlights": [
+                "Applied predictive modeling and machine learning to improve accuracy by 20%.",
+                "Built automated reporting pipelines using Python and SQL, enabling faster data-driven decisions.",
+                "Utilized VLOOKUP, Pivot Tables, and SQL to analyze extensive datasets.",
+                "Led A/B test design and post-experiment analysis for marketing initiatives."
+            ]
+        },
+        {
+            "company": "Satyavani Consultants Pvt. Ltd.",
+            "role": "Analyst Intern",
+            "duration": "06/2020 - 09/2020",
+            "location": "Hyderabad, Telangana, India",
+            "highlights": [
+                "Designed interactive Power BI dashboards and led statistical analysis enhancing customer satisfaction.",
+                "Utilized SAS for proficient data analytics and adopted Agile methodologies.",
+                "Provided data-driven recommendations through data collection and preprocessing."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "school": "New Jersey Institute of Technology",
+            "degree": "Master's degree, Data Science",
+            "year": "08/2022 - 12/2023",
+            "gpa": "3.4"
+        },
+        {
+            "school": "Vasavi College of Engineering",
+            "degree": "Bachelor of Engineering - BE, Civil Engineering",
+            "year": "08/2018 - 07/2022",
+            "gpa": "3.3"
+        }
+    ]
+}

@@ -1,0 +1,984 @@
+.container {
+    padding: var(--spacing-lg);
+    height: 100%;
+    width: 100%;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* Background handled by NeuralBackground component */
+    background: transparent;
+    overflow-y: auto;
+    /* Allow scrolling */
+    position: relative;
+    padding: 0;
+}
+
+.scrollContainer {
+    width: 100%;
+}
+
+/* BENTO GRID LAYOUT */
+.gallery {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* grid-auto-rows: 250px;  Removed fixed rows to allow content flexibility, or use minmax */
+    grid-auto-flow: dense;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Specific Bento Spans - effectively applied via style prop or specific class in component if needed,
+   but generalized grid is good. 'Supply Chain' will need a specific class or prop override. */
+
+.card {
+    background: rgba(15, 23, 42, 0.6);
+    /* Darker, glassier */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* More subtle border */
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    backdrop-filter: blur(10px);
+    width: 100%;
+    height: 100%;
+    /* Fill the grid cell */
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: #10b981;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+}
+
+/* Featured Card (Standard 2x2 Bento) */
+.cardFeatured {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.6));
+}
+
+@media (max-width: 768px) {
+    .cardFeatured {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+
+/* BACKGROUND - BENTO LAYOUT */
+.bentoContainer {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    align-items: start;
+}
+
+.bentoItem {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bentoItem h2 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* TIMELINE - POWER CONDUIT */
+.timeline {
+    border-left: 2px solid rgba(16, 185, 129, 0.4);
+    box-shadow: -2px 0 15px rgba(16, 185, 129, 0.2);
+    padding-left: 2rem;
+    margin-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    position: relative;
+    /* Glowing conduit effect */
+}
+
+.timelineItem {
+    position: relative;
+}
+
+/* Pulsing Orb for First Item (Current Role) */
+.timelineItem:first-child::before {
+    box-shadow: 0 0 20px #10b981, 0 0 40px rgba(16, 185, 129, 0.4);
+    background: #34d399;
+    animation: active-pulse 2s infinite ease-in-out;
+}
+
+@keyframes active-pulse {
+    0% {
+        box-shadow: 0 0 20px #10b981;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px #10b981, 0 0 60px rgba(16, 185, 129, 0.6);
+        transform: scale(1.2);
+    }
+
+    100% {
+        box-shadow: 0 0 20px #10b981;
+        transform: scale(1);
+    }
+}
+
+.timelineItem::before {
+    content: '';
+    position: absolute;
+    left: -2.6rem;
+    top: 0.5rem;
+    width: 14px;
+    height: 14px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #10b981;
+    z-index: 2;
+    /* animation: orb-pulse 2s infinite ease-in-out; Removed generic pulse from all */
+}
+
+@keyframes orb-pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #10b981;
+    }
+
+    50% {
+        transform: scale(1.3);
+        box-shadow: 0 0 20px #10b981;
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px #10b981;
+    }
+}
+
+.timelineYear {
+    font-family: 'JetBrains Mono', monospace;
+    /* Engineering feel */
+    color: #10b981;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.5px;
+}
+
+.timelineContent h3 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin: 0;
+    font-weight: 700;
+}
+
+.timelineContent {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    width: 100%;
+}
+
+.timelineContent:hover {
+    transform: translateX(5px);
+    border-color: rgba(16, 185, 129, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.timelineContent h4 {
+    font-size: 0.95rem;
+    color: #fff;
+    margin: 0.25rem 0 0.5rem 0;
+    font-weight: 600;
+    width: fit-content;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Scan-line overlay for Company Name */
+.timelineContent h4::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, 0.1) 0px,
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px,
+            transparent 2px);
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.timelineContent p {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+    line-height: 1.5;
+}
+
+/* HOLOGRAPHIC STAT CARDS */
+.statCard {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    /* Glassmorphism */
+}
+
+.statCard:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.liquidFill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
+    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    border-top: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.statContent {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.statValue {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    /* White against the dark fluid */
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: #d4d4d8;
+}
+
+/* CONTACT STYLES */
+/* CONTACT SECTION - SPLIT LAYOUT */
+.contactSection {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    gap: 4rem;
+    align-items: flex-start;
+    /* Changed from center to top-align for precise offset */
+    justify-content: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+    .contactSection {
+        flex-direction: column;
+        gap: 3rem;
+        text-align: center;
+        align-items: center;
+        /* Re-center on mobile */
+    }
+}
+
+/* Left Side: The Pitch */
+.contactHero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.contactHero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.contactHero h2 {
+    font-size: 1.5rem;
+    color: #06b6d4;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.contactHero p {
+    font-size: 1.1rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.statusIndicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 20px;
+    color: #10b981;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.statusDot {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+    animation: status-pulse 2s infinite;
+}
+
+@keyframes status-pulse {
+    0% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+
+    70% {
+        opacity: 1;
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* Right Side: Control Grid */
+.contactGrid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 4.8rem;
+    /* Offset to align top of buttons with 'Initialize' text, clearing the status indicator */
+}
+
+.actionCard {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.actionCard:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.actionCard.primary {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(15, 23, 42, 0.8));
+    border-color: rgba(6, 182, 212, 0.3);
+}
+
+.actionCard.primary:hover {
+    border-color: #06b6d4;
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+}
+
+.actionCard h3 {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 600;
+    color: #fff;
+}
+
+.actionCard span {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.actionCard svg {
+    color: #94a3b8;
+    transition: color 0.3s;
+}
+
+.actionCard:hover svg {
+    color: #fff;
+}
+
+.actionCard.primary svg {
+    color: #06b6d4;
+}
+
+.actionCard.primary:hover svg {
+    color: #fff;
+    filter: drop-shadow(0 0 5px #06b6d4);
+}
+
+.resumeBar {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px dashed rgba(16, 185, 129, 0.3);
+    border-radius: 12px;
+    color: #10b981;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.resumeBar:hover {
+    background: rgba(16, 185, 129, 0.1);
+    border-style: solid;
+    transform: scale(1.02);
+}
+
+.moduleNotch {
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 1px;
+}
+
+.microModule:hover,
+.moduleActive {
+    background: rgba(6, 182, 212, 0.1);
+    border-color: #06b6d4;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+    transform: translateY(-2px);
+    z-index: 10;
+}
+
+.microModule:hover .moduleNotch,
+.moduleActive .moduleNotch {
+    background: #06b6d4;
+    box-shadow: 0 0 5px #06b6d4;
+}
+
+.moduleDim {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+/* Connection Line Indicator (simulated) */
+.connectionLine {
+    position: absolute;
+    top: 50%;
+    right: -10px;
+    width: 20px;
+    height: 1px;
+    background: #06b6d4;
+    box-shadow: 0 0 5px #06b6d4;
+    opacity: 0;
+    animation: connect-flash 0.5s ease-out forwards;
+}
+
+@keyframes connect-flash {
+    to {
+        opacity: 1;
+        right: -15px;
+    }
+}
+
+/* --- CIRCUIT BOARD LAYOUT (Technical Arsenal) --- */
+.circuitGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .circuitGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.circuitModule {
+    background: rgba(10, 10, 15, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    backdrop-filter: blur(5px);
+    transition: box-shadow 0.3s ease;
+}
+
+.circuitModule:hover {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+    /* Cyan glow */
+    border-color: rgba(6, 182, 212, 0.3);
+}
+
+.moduleHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.headerDecor {
+    width: 8px;
+    height: 8px;
+    background: #06b6d4;
+    /* Cyan */
+    margin-right: 0.75rem;
+    box-shadow: 0 0 10px #06b6d4;
+    border-radius: 2px;
+}
+
+.moduleHeader h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #e4e4e7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.chipGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* TECH CHIPS */
+.chipContainer {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chipHex {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    /* Slight roundness */
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%, 0% 25%);
+    /* Chamfered corner */
+    transition: all 0.3s ease;
+}
+
+.chipHex span {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* Hover State: Neon Cyan */
+.chipContainer:hover .chipHex {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: #06b6d4;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    transform: translateY(-2px);
+}
+
+.chipContainer:hover .chipHex span {
+    color: #fff;
+    text-shadow: 0 0 5px #06b6d4;
+}
+
+/* Connected State: Gold/White */
+.chipActive .chipHex {
+    border-color: #fbbf24;
+    /* Amber/Gold */
+    background: rgba(251, 191, 36, 0.1);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+.chipActive .chipHex span {
+    color: #fbbf24;
+}
+
+/* Dimmed State */
+.chipDim {
+    opacity: 0.3;
+    pointer-events: none;
+    /* Optional: prevent interaction when dimmed? Maybe keep it interactive. */
+    filter: grayscale(0.8);
+}
+
+/* Circuit Line Animation for Connected Chips */
+.circuitLine {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0%;
+    height: 2px;
+    background: #fbbf24;
+    animation: line-grow 0.4s forwards;
+    box-shadow: 0 0 5px #fbbf24;
+}
+
+@keyframes line-grow {
+    to {
+        width: 80%;
+    }
+}
+
+.codeToggle {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #a5b4fc;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+}
+
+.cardFooter {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 6px;
+    color: #10b981;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    width: fit-content;
+    align-self: center;
+    /* Center button in card */
+}
+
+.card:hover .cardFooter {
+    background: #10b981;
+    color: #000;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.codeToggle:hover {
+    border-color: #a5b4fc;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.codeOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 90;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.codeWindow {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.codeHeader {
+    background: #1e293b;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #334155;
+    color: #94a3b8;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.codeWindow pre {
+    margin: 0;
+    padding: 1.5rem;
+    overflow-x: auto;
+    color: #e2e8f0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.contactBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: transform 0.2s;
+}
+
+.contactBtn:hover {
+    transform: translateY(-2px);
+}
+
+.contentWrapper {
+    width: 100%;
+    /* height: 100%; Remove fixed height to prevent overflow hidden clipping */
+    flex: 1;
+    /* Fill available space */
+    display: flex;
+    flex-direction: column;
+    /* justify-content: flex-start; Default to top for scrolling content */
+    align-items: flex-start;
+    /* Align left for text */
+    overflow-y: visible;
+    overflow-x: hidden;
+    padding-bottom: 1rem;
+}
+
+.contentCentered {
+    justify-content: center;
+}
+
+.centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    text-align: center;
+}
+
+/* Removed fixed height/scroll from scrollContainer to default to parent wrapper */
+.scrollContainer {
+    width: 100%;
+    /* height: 100vh; REMOVED */
+    /* overflow-y: auto; REMOVED */
+}
+
+.intro {
+    text-align: center;
+    max-width: 600px;
+}
+
+.intro h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--spacing-lg);
+    background: linear-gradient(to bottom right, #ffffff 40%, #a3a3a3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+}
+
+.intro p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.skillGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Home Page Navigation */
+.homeNav {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.homeNavItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: 140px;
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.homeNavItem:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #10b981;
+    color: #fff;
+    box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.3);
+}
+
+.homeNavItem span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.homeNavItem svg {
+    transition: transform 0.3s ease;
+}
+
+.homeNavItem:hover svg {
+    transform: scale(1.1);
+    color: #10b981;
+}
+
+/* Enhancements */
+.badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid #10b981;
+    color: #10b981;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.videoOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 16px;
+}
+
+/* Standard Card: Show video overlay and hide text on hover */
+.card:not(.cardFeatured):hover .videoOverlay {
+    opacity: 0.6;
+}
+
+.contentWrapper {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.cardFeatured .contentWrapper {
+    pointer-events: auto;
+}
+
+.card:not(.cardFeatured):hover .contentWrapper {
+    opacity: 0;
+}
+
+/* Hero (Featured) Card Specifics */
+.heroVideoContainer {
+    margin-top: 1.5rem;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    /* Green border to match theme */
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+}
+
+.heroVideoContainer video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.cardFeatured:hover .heroVideoContainer {
+    opacity: 1;
+}

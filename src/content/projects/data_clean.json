@@ -1,0 +1,13 @@
+{
+    "id": "data-clean",
+    "name": "Data Cleaning Agent",
+    "videoUrl": "/demo_videos/Data Cleaning Agent .mp4",
+    "description": "Automated data sanitation and preparation pipeline. Leveraging experience in anomaly detection and data quality improvement.",
+    "techStack": [
+        "Python",
+        "Pandas",
+        "GreatExpectations",
+        "Airflow"
+    ],
+    "codeSnippet": "def clean_dataset(df):\n    # Auto-detect anomalies\n    z_scores = stats.zscore(df['demand'])\n    df['is_anomaly'] = (np.abs(z_scores) > 3)\n    # Impute missing values with rolling median for time-series stability\n    df['demand'].fillna(df['demand'].rolling(window=7, min_periods=1).median(), inplace=True)\n    return df"
+}

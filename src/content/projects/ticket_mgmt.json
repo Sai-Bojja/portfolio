@@ -1,0 +1,15 @@
+{
+    "id": "ticket-mgmt",
+    "name": "IT Ticket Agent",
+    "videoUrl": "/demo_videos/URACKIT demo .mp4",
+    "description": "Automated IT ticket resolution using AI Chat and terminal agent. Auto-resolves common requests without human input.",
+    "techStack": [
+        "Python",
+        "MCP",
+        "Websocket",
+        "Classification Models",
+        "Vite",
+        "Supabase"
+    ],
+    "codeSnippet": "def classify_ticket(ticket_description):\n    vector = embedding_model.encode(ticket_description)\n    category = classifier.predict(vector)\n    if confidence < 0.8:\n         return human_handoff(ticket_description)\n    return auto_resolve(category)"
+}

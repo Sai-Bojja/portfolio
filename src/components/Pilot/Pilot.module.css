@@ -1,0 +1,335 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--text-primary);
+    background: rgba(23, 23, 23, 0.7);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid #333;
+    /* font-family: 'Inter', system-ui, sans-serif; -- Inherit from root for consistency */
+}
+
+.header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.statusGroup {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.statusDot {
+    width: 6px;
+    height: 6px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #10b981;
+    animation: blink 2s infinite;
+}
+
+.statusText {
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+
+.centerGroup {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.pilotName {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.heartbeatPath {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: heartbeat 2s infinite linear;
+}
+
+@keyframes heartbeat {
+    0% {
+        stroke-dashoffset: 100;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    40% {
+        stroke-dashoffset: 0;
+    }
+
+    60% {
+        stroke-dashoffset: -100;
+        opacity: 0;
+    }
+
+    100% {
+        stroke-dashoffset: -100;
+        opacity: 0;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+
+
+.chatWindow {
+    flex: 1;
+    padding: var(--spacing-xl);
+    /* More padding for spacious feel */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* Wider gap between messages */
+    scroll-behavior: smooth;
+}
+
+.messageRow {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    animation: fadeIn 0.3s ease-out;
+    max-width: 800px;
+    /* Limit width for readability but keep it wide */
+    margin: 0 auto;
+    /* Center the chat stream */
+    width: 100%;
+}
+
+.avatar {
+    background: rgba(16, 185, 129, 0.1);
+    /* Subtle green tint */
+    color: #10b981;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.messageBubble {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e4e4e7;
+    position: relative;
+    width: 100%;
+
+    /* Cyberpunk Cut - Top Right */
+    clip-path: polygon(0 0,
+            calc(100% - 20px) 0,
+            100% 20px,
+            100% 100%,
+            0 100%);
+    border-left: 2px solid rgba(16, 185, 129, 0.5);
+    /* Tech accent */
+}
+
+/* User Message - Inverse Cut (Bottom Left) */
+.messageRow[style*="row-reverse"] .messageBubble {
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    clip-path: polygon(20px 0,
+            100% 0,
+            100% 100%,
+            0 100%,
+            0 20px);
+    border-left: none;
+    border-right: 2px solid rgba(37, 99, 235, 0.5);
+}
+
+.actionsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    width: 100%;
+    /* Push to bottom of chat area if empty */
+}
+
+.actionBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    text-align: left;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.actionBtn:hover {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: var(--primary-blue);
+    color: var(--text-primary);
+    transform: translateX(2px);
+}
+
+.arrow {
+    margin-left: auto;
+    opacity: 0.5;
+}
+
+.actionBtn:hover .arrow {
+    opacity: 1;
+}
+
+.inputArea {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: var(--spacing-md);
+    background: rgba(0, 0, 0, 0.5);
+    position: relative;
+    /* Context for absolute placeholder */
+}
+
+.placeholderContainer {
+    position: absolute;
+    left: calc(var(--spacing-md) + 2px);
+    /* Align with input text visually */
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    /* Click through to input */
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-style: italic;
+    opacity: 0.7;
+    width: 80%;
+    overflow: hidden;
+    height: 1.5em;
+    /* Constrain height for animation */
+}
+
+.input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    color: white;
+    outline: none;
+    font-size: 0.95rem;
+    z-index: 10;
+    /* Above placeholder */
+    position: relative;
+}
+
+.sendBtn {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.sendBtn:hover {
+    background: var(--electric-accent);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.markdownContent {
+    width: 100%;
+}
+
+.markdownContent p {
+    margin-bottom: 0.75rem;
+}
+
+.markdownContent p:last-child {
+    margin-bottom: 0;
+}
+
+.markdownContent ul,
+.markdownContent ol {
+    margin: 0.5rem 0 0.75rem 0;
+    padding-left: 1.5rem;
+}
+
+.markdownContent li {
+    margin-bottom: 0.25rem;
+}
+
+.markdownContent h1,
+.markdownContent h2,
+.markdownContent h3,
+.markdownContent h4 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: white;
+}
+
+.markdownContent table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9em;
+}
+
+.markdownContent th,
+.markdownContent td {
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+.markdownContent th {
+    background: rgba(255, 255, 255, 0.1);
+}

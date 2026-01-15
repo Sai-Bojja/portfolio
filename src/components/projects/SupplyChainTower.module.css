@@ -1,0 +1,109 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    width: 100%;
+    max-width: 800px;
+}
+
+.header {
+    text-align: center;
+}
+
+.header h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--spacing-xl) 0;
+}
+
+.node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    position: relative;
+    width: 140px;
+}
+
+.iconBox {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.status {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2px;
+    background: var(--border-color);
+    margin: 0 var(--spacing-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.arrow {
+    position: absolute;
+    right: 0;
+    color: var(--text-muted);
+}
+
+.metrics {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+}
+
+.metricCard {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.metricVal {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #a855f7;
+}
+
+.metricLabel {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}

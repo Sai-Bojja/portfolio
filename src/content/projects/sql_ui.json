@@ -1,0 +1,14 @@
+{
+    "id": "sql-ui",
+    "name": "SQL AI Desk",
+    "videoUrl": "/demo_videos/SQL AI DEMO .mp4",
+    "description": "Natural Language to SQL interface for non-technical users to query complex databases. Reduced support tickets by 20%.",
+    "techStack": [
+        "React",
+        "FastAPI",
+        "OpenAI",
+        "PostgreSQL",
+        "LangChain"
+    ],
+    "codeSnippet": "async def text_to_sql(user_query: str, schema_metadata: dict):\n    prompt = f\"Tranalate this question to SQL: {user_query}\\nContext: {schema_metadata}\"\n    response = await openai.ChatCompletion.create(\n        model='gpt-4',\n        messages=[{'role': 'system', 'content': 'You are a SQL expert.'}, ...]\n    )\n    return validate_sql(response.choices[0].message.content)"
+}
