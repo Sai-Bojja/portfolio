@@ -509,7 +509,6 @@ export const Canvas = ({ activeProject, currentContext, onSelectContext, onSelec
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
-                transition={{ duration: 0.3 }}
                 className={styles.container}
                 style={{ minHeight: '100vh' }}
             >
