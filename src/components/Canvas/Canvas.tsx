@@ -223,14 +223,14 @@ export const Canvas = ({ activeProject, currentContext, onSelectContext, onSelec
                         {projects.map(project => (
                             <TiltCard
                                 key={project.id}
-                                className={`${styles.card} ${project.id === 'sql-ui' ? styles.cardFeatured : ''}`}
+                                className={`${styles.card} ${project.id === 'ticket-mgmt' ? styles.cardFeatured : ''}`}
                                 onClick={() => onSelectProject?.(project.id as ProjectId)}
                                 onMouseEnter={() => {
                                     window.dispatchEvent(new CustomEvent('agent-assist', { detail: project.id }));
                                 }}
                             >
-                                {/* VIDEO OVERLAY FOR STANDARD CARDS ONLY */}
-                                {project.id !== 'sql-ui' && (
+                                {/* VIDEO OVERLAY FOR STANDARD CARDS ONLY (Exclude Featured) */}
+                                {project.id !== 'ticket-mgmt' && (
                                     <div
                                         style={{
                                             position: 'absolute',
@@ -254,10 +254,10 @@ export const Canvas = ({ activeProject, currentContext, onSelectContext, onSelec
                                     </div>
                                 )}
 
-                                {project.id === 'sql-ui' && (
+                                {project.id === 'ticket-mgmt' && (
                                     <div className={styles.badge}>
                                         <Trophy size={14} />
-                                        <span>High Impact: 20% Efficiency Gain</span>
+                                        <span>High Impact: Auto-Resolves IT Tickets</span>
                                     </div>
                                 )}
 
@@ -268,7 +268,7 @@ export const Canvas = ({ activeProject, currentContext, onSelectContext, onSelec
                                         // Add padding top to Hero card to avoid badge overlap if needed, 
                                         // or ensuring text wrap. Badge is top-right.
                                         // Increased padding-right to 260px to accommodate the long badge.
-                                        paddingRight: project.id === 'sql-ui' ? '260px' : '0'
+                                        paddingRight: project.id === 'ticket-mgmt' ? '260px' : '0'
                                     }}
                                 >
                                     <h3>{project.name}</h3>
@@ -287,8 +287,8 @@ export const Canvas = ({ activeProject, currentContext, onSelectContext, onSelec
                                     <ArrowRight size={16} />
                                 </div>
 
-                                {/* HERO VIDEO BELOW FOOTER (For SQL-UI) */}
-                                {project.id === 'sql-ui' && project.videoUrl && (
+                                {/* HERO VIDEO BELOW FOOTER (For featured ticket-mgmt) */}
+                                {project.id === 'ticket-mgmt' && project.videoUrl && (
                                     <div className={styles.heroVideoContainer}>
                                         <video
                                             src={project.videoUrl}
@@ -509,7 +509,9 @@ export const Canvas = ({ activeProject, currentContext, onSelectContext, onSelec
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
+                transition={{ duration: 0.3 }}
                 className={styles.container}
+                style={{ minHeight: '100vh' }}
             >
                 {renderContent()}
             </motion.div>
