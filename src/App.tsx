@@ -39,6 +39,12 @@ function App() {
     setIsMobileChatOpen(prev => !prev);
   };
 
+  // Unified context handler to ensure project view is cleared when navigating away
+  const handleContextChange = (ctx: PortfolioContext) => {
+    setCurrentContext(ctx);
+    setActiveProject(null); // Always reset active project when changing context
+  };
+
   // Load content
   const profile = loadProfile();
   const projects = loadProjects();
@@ -60,10 +66,7 @@ function App() {
             mobileNavBar={
               <MobileNavBar
                 currentContext={currentContext}
-                onSelectContext={(ctx) => {
-                  setCurrentContext(ctx);
-                  if (ctx === 'projects') setActiveProject(null);
-                }}
+                onSelectContext={handleContextChange}
                 onToggleChat={toggleMobileChat}
                 hasNotification={hasNotification}
               />
@@ -71,10 +74,7 @@ function App() {
             navigation={
               <Navigation
                 currentContext={currentContext}
-                onSelectContext={(ctx) => {
-                  setCurrentContext(ctx);
-                  if (ctx === 'projects') setActiveProject(null); // Reset to gallery view
-                }}
+                onSelectContext={handleContextChange}
               />
             }
             pilot={
@@ -91,7 +91,7 @@ function App() {
                 activeProject={activeProject}
                 currentContext={currentContext}
                 onSelectProject={setActiveProject}
-                onSelectContext={setCurrentContext}
+                onSelectContext={handleContextChange}
                 profile={profile}
                 projects={projects}
               />
